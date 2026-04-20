@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visita de Familion Izaguirre en Chicago</title>
+  <meta property="og:title" content="Visita de Familion Izaguirre en Chicago" />
+  <meta property="og:description" content="Cuenta regresiva para el 16 de junio de 2026." />
+  <meta name="theme-color" content="#140020" />
+  <style>
+    :root{
+      --bg1:#07010f;
+      --bg2:#120322;
+      --pink:#ff4fd8;
+      --cyan:#2ef2ff;
+      --violet:#8a5cff;
+      --text:#f8f4ff;
+      --muted:#d8c8f7;
+      --card:rgba(12, 7, 24, 0.55);
+      --line:rgba(46, 242, 255, 0.22);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,79,216,0.24), transparent 22%),
+        radial-gradient(circle at 80% 22%, rgba(46,242,255,0.18), transparent 22%),
+        linear-gradient(180deg, #180126 0%, #0b0819 45%, #05070f 100%);
+    }
+
+    .skyline,
+    .grid,
+    .glow,
+    .scanlines{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+    }
+
+    .glow{
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,79,216,0.12), transparent 28%),
+        radial-gradient(circle at 50% 72%, rgba(46,242,255,0.10), transparent 28%);
+      filter: blur(18px);
+    }
+
+    .grid{
+      background:
+        linear-gradient(to right, transparent 0 49%, rgba(46,242,255,0.08) 50%, transparent 51%),
+        linear-gradient(to top, transparent 0 49%, rgba(46,242,255,0.08) 50%, transparent 51%);
+      background-size: 90px 90px;
+      transform: perspective(700px) rotateX(78deg);
+      transform-origin: center bottom;
+      top:55%;
+      height:75vh;
+      opacity:.75;
+      mask-image: linear-gradient(to top, black 40%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 40%, transparent 100%);
+    }
+
+    .skyline{
+      bottom:0;
+      top:auto;
+      height:42vh;
+      background:
+        linear-gradient(180deg, transparent 0%, transparent 20%, rgba(0,0,0,0.0) 100%),
+        linear-gradient(to right,
+          transparent 0%,
+          transparent 6%,
+          rgba(12,5,24,0.98) 6%, rgba(12,5,24,0.98) 10%,
+          transparent 10%, transparent 13%,
+          rgba(10,6,22,0.98) 13%, rgba(10,6,22,0.98) 19%,
+          transparent 19%, transparent 22%,
+          rgba(16,8,30,0.98) 22%, rgba(16,8,30,0.98) 28%,
+          transparent 28%, transparent 31%,
+          rgba(10,6,20,0.98) 31%, rgba(10,6,20,0.98) 35%,
+          transparent 35%, transparent 40%,
+          rgba(14,7,25,0.98) 40%, rgba(14,7,25,0.98) 47%,
+          transparent 47%, transparent 52%,
+          rgba(9,5,18,0.98) 52%, rgba(9,5,18,0.98) 58%,
+          transparent 58%, transparent 63%,
+          rgba(15,8,28,0.98) 63%, rgba(15,8,28,0.98) 70%,
+          transparent 70%, transparent 74%,
+          rgba(10,6,19,0.98) 74%, rgba(10,6,19,0.98) 80%,
+          transparent 80%, transparent 84%,
+          rgba(14,7,25,0.98) 84%, rgba(14,7,25,0.98) 91%,
+          transparent 91%, transparent 100%);
+      box-shadow: 0 -25px 60px rgba(255,79,216,0.12);
+    }
+
+    .skyline:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle, rgba(46,242,255,0.85) 0 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(255,79,216,0.85) 0 1px, transparent 1.7px);
+      background-size: 28px 20px, 34px 24px;
+      background-position: 4px 10px, 12px 6px;
+      opacity:.26;
+      mix-blend-mode:screen;
+      clip-path: polygon(0 30%, 100% 10%, 100% 100%, 0% 100%);
+    }
+
+    .scanlines{
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+      opacity:.18;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:28px 18px;
+    }
+
+    .panel{
+      width:min(980px, 100%);
+      padding:28px 22px 24px;
+      border-radius:30px;
+      background:linear-gradient(180deg, rgba(23,10,40,0.70), rgba(10,8,20,0.58));
+      border:1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 0 0 1px rgba(46,242,255,0.09) inset,
+        0 0 38px rgba(138,92,255,0.25),
+        0 0 85px rgba(255,79,216,0.14);
+      text-align:center;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      margin-bottom:12px;
+      padding:7px 14px;
+      border-radius:999px;
+      border:1px solid rgba(46,242,255,0.28);
+      background:rgba(46,242,255,0.08);
+      color:var(--cyan);
+      font-size:.82rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      box-shadow: 0 0 20px rgba(46,242,255,0.14);
+    }
+
+    .title{
+      margin:0;
+      font-size:clamp(1.8rem, 4.7vw, 3.8rem);
+      line-height:1.06;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      text-shadow:
+        0 0 12px rgba(255,79,216,0.45),
+        0 0 22px rgba(46,242,255,0.20);
+    }
+
+    .subtitle{
+      margin:12px auto 28px;
+      max-width:760px;
+      color:var(--muted);
+      font-size:clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .grid-cards{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:16px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      border-radius:24px;
+      padding:24px 12px 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+        rgba(6, 6, 14, 0.55);
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow:
+        0 0 0 1px rgba(46,242,255,0.06) inset,
+        0 10px 30px rgba(0,0,0,0.35),
+        0 0 28px rgba(138,92,255,0.12);
+    }
+
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(135deg, rgba(255,79,216,0.25), rgba(46,242,255,0.20), transparent 55%);
+      opacity:.8;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding:1px;
+      pointer-events:none;
+    }
+
+    .num{
+      font-size:clamp(2.2rem, 7vw, 5rem);
+      font-weight:900;
+      line-height:1;
+      color:#fff;
+      text-shadow:
+        0 0 14px rgba(46,242,255,0.40),
+        0 0 22px rgba(255,79,216,0.24);
+    }
+
+    .label{
+      margin-top:10px;
+      font-size:.92rem;
+      text-transform:uppercase;
+      letter-spacing:.2em;
+      color:var(--muted);
+    }
+
+    .done{
+      display:none;
+      margin-top:18px;
+      font-size:clamp(1.5rem, 3vw, 2.2rem);
+      font-weight:800;
+      color:white;
+      text-shadow:0 0 20px rgba(255,79,216,0.4);
+    }
+
+    .footer{
+      margin-top:22px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .note{
+      margin-top:12px;
+      color:#bfaef2;
+      font-size:.88rem;
+    }
+
+    @media (max-width:760px){
+      .grid-cards{
+        grid-template-columns:repeat(2, 1fr);
+      }
+      .panel{
+        padding:24px 16px 20px;
+      }
+      .skyline{
+        height:34vh;
+      }
+    }
+
+    @media (max-width:460px){
+      .grid-cards{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+      }
+      .label{
+        font-size:.78rem;
+        letter-spacing:.14em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="skyline"></div>
+  <div class="scanlines"></div>
+
+  <div class="wrap">
+    <div class="panel">
+      <div class="eyebrow">Countdown Live</div>
+      <h1 class="title">Visita de Familion Izaguirre en Chicago</h1>
+      <p class="subtitle">Cuenta regresiva para el <strong>16 de junio de 2026</strong></p>
+
+      <div class="grid-cards" id="grid">
+        <div class="card">
+          <div class="num" id="days">0</div>
+          <div class="label">Días</div>
+        </div>
+        <div class="card">
+          <div class="num" id="hours">0</div>
+          <div class="label">Horas</div>
+        </div>
+        <div class="card">
+          <div class="num" id="minutes">0</div>
+          <div class="label">Minutos</div>
+        </div>
+        <div class="card">
+          <div class="num" id="seconds">0</div>
+          <div class="label">Segundos</div>
+        </div>
+      </div>
+
+      <div class="done" id="done">¡Llegó el gran día!</div>
+      <div class="footer" id="footer"></div>
+      <div class="note">Compártelo como enlace en Facebook Messenger para que siga actualizándose en vivo.</div>
+    </div>
+  </div>
+
+  <script>
+    // June 16, 2026 at 12:00 AM in Chicago (CDT, UTC-05:00)
+    const target = new Date("2026-06-16T00:00:00-05:00").getTime();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const doneEl = document.getElementById("done");
+    const gridEl = document.getElementById("grid");
+    const footerEl = document.getElementById("footer");
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        gridEl.style.display = "none";
+        doneEl.style.display = "block";
+        footerEl.textContent = "La cuenta regresiva ha terminado.";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = days;
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+
+      const targetDisplay = new Date(target).toLocaleString("es-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short"
+      });
+
+      footerEl.textContent = "Finaliza el " + targetDisplay + " (hora de Chicago)";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
